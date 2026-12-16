@@ -4,7 +4,7 @@ A student PDF library built with Flask. Students can publish revision notes, fin
 
 [Run locally](#local-installation) · [AWS deployment](#aws-deployment) · [Tests](#testing) · [Screenshots](#screenshots) · [Architecture notes](docs/architecture.md)
 
-![CloudNotes dashboard with three recent course PDFs and download statistics](docs/screenshots/dashboard.png)
+[![CloudNotes dashboard in dark mode with library statistics and recent PDFs](docs/screenshots/dashboard-dark.png)](docs/screenshots/dashboard-dark.png)
 
 ## Features
 
@@ -111,18 +111,15 @@ For an optional HTTP test, run `python deploy/smoke.py http://127.0.0.1:5000` ag
 
 ## Screenshots
 
-Captured in Chrome with synthetic data. The dashboard appears above.
+These screenshots show the live AWS deployment in Chrome through the SSH tunnel. Student names are masked for privacy. The [dark dashboard](docs/screenshots/dashboard-dark.png) appears at the top of this page. Select any image to view it at full size.
 
-| Home | PDF upload |
+| Sign in | Registration |
 | --- | --- |
-| [![Home with registration and sign-in links](docs/screenshots/home.png)](docs/screenshots/home.png) | [![Upload form with a selected PDF](docs/screenshots/upload.png)](docs/screenshots/upload.png) |
-
-<details>
-<summary>Mobile search in dark mode</summary>
-
-<img src="docs/screenshots/search-mobile.png" width="310" alt="Mobile search for private storage with a single matching course note">
-
-</details>
+| [![Sign-in form with empty email and password fields](docs/screenshots/login.png)](docs/screenshots/login.png) | [![Registration form with branch and semester fields](docs/screenshots/register.png)](docs/screenshots/register.png) |
+| **Dashboard in light mode** | **Browse notes** |
+| [![Light dashboard showing library totals and recent notes](docs/screenshots/dashboard-light.png)](docs/screenshots/dashboard-light.png) | [![Course library with search, subject, branch and semester filters](docs/screenshots/notes.png)](docs/screenshots/notes.png) |
+| **Upload notes** | **My uploads** |
+| [![Upload form with course details and a PDF drop zone](docs/screenshots/upload.png)](docs/screenshots/upload.png) | [![My uploads with download, edit and delete controls](docs/screenshots/my-uploads.png)](docs/screenshots/my-uploads.png) |
 
 ## Limitations and future enhancements
 
