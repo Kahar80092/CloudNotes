@@ -1,0 +1,21 @@
+[Unit]
+Description=CloudNotes Gunicorn application
+After=network.target
+
+[Service]
+Type=simple
+User=cloudnotes
+Group=cloudnotes
+WorkingDirectory=/opt/cloudnotes/current
+EnvironmentFile=/etc/cloudnotes/cloudnotes.env
+ExecStart=/opt/cloudnotes/current/.venv/bin/gunicorn --bind 127.0.0.1:8000 --workers 1 --threads 4 --timeout 120 --access-logfile - --error-logfile - app:create_app()
+Restart=on-failure
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/cloudnotes
+
+[Install]
+WantedBy=multi-user.target

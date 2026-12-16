@@ -1,0 +1,24 @@
+{% macro cards(notes, manage=false) %}
+<div class="card-grid">
+{% for note in notes %}
+  <article class="panel note">
+    <div class="note-top"><span class="pdf-icon">PDF</span><span class="chip">Semester {{ note.semester }}</span></div>
+    <p class="eyebrow">{{ note.subject }}</p>
+    <h3>{{ note.title }}</h3>
+    <p class="description">{{ note.description }}</p>
+    <p class="meta">{{ note.branch }} · {{ note.uploader.full_name }}<br>
+      <time datetime="{{ note.upload_date.isoformat() }}">{{ note.upload_date.strftime('%d %b %Y') }}</time> · {{ (note.file_size / 1024)|round(1) }} KB · {{ note.download_count }} downloads</p>
+    <div class="actions">
+      <a class="button secondary" href="{{ url_for('notes.download', note_id=note.id) }}">Download PDF</a>
+      {% if manage %}
+        <a href="{{ url_for('notes.edit', note_id=note.id) }}">Edit</a>
+        <form method="post" action="{{ url_for('notes.delete', note_id=note.id) }}" data-confirm="Delete this note from the library?">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button class="text-button danger" type="submit">Delete</button>
+        </form>
+      {% endif %}
+    </div>
+  </article>
+{% endfor %}
+</div>
+{% endmacro %}

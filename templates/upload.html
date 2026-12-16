@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}Upload notes · CloudNotes{% endblock %}
+{% block content %}
+<header class="page-head"><h1>Upload notes</h1><p>Share a PDF and add the course details classmates will search for.</p></header>
+<form class="panel form-panel stack" method="post" enctype="multipart/form-data" id="upload-form">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  {% include '_note_fields.html' %}
+  <label class="dropzone" id="dropzone"><strong>Drop a PDF here or choose a file</strong>
+    <span id="file-label">PDF up to {{ config.MAX_FILE_BYTES // 1048576 }} MB</span>
+    <input type="file" name="pdf" id="pdf" accept=".pdf,application/pdf" data-limit="{{ config.MAX_FILE_BYTES }}" required>
+  </label>
+  <div id="upload-state" role="status" hidden><progress max="100" aria-label="Upload progress"></progress><span></span></div>
+  <p id="upload-error" class="danger" role="alert" hidden></p>
+  <button class="button" type="submit">Publish note</button>
+</form>
+{% endblock %}

@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% from '_notes.html' import cards with context %}
+{% block title %}My uploads · CloudNotes{% endblock %}
+{% block content %}
+<header class="page-head split"><div><h1>My uploads</h1><p>Manage the notes you’ve shared.</p></div><a class="button" href="{{ url_for('notes.upload') }}">Upload notes</a></header>
+{% if notes %}{{ cards(notes, true) }}{% else %}<div class="panel empty"><h2>No uploads yet</h2><p>You’ll find your shared PDFs here.</p></div>{% endif %}
+{% endblock %}

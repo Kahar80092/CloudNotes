@@ -1,0 +1,9 @@
+# AWS credit and instance management
+
+Check your **AWS Settings** for remaining Free plan days, credit balance, and the plan expiration date. In **Billing and Cost Management**, review credits and the cost breakdown for EC2, storage, and public IPv4. If AWS Budgets is available for your account, use actual and forecast alerts. An alert does not stop usage. Back up before the plan expires or credits run out. [AWS account billing and credits](https://docs.aws.amazon.com/accounts/latest/reference/view-billing-information.html)
+
+To pause a demo, select the correct instance in the EC2 console for its region and choose **Instance state → Stop instance**. Confirm that it reaches Stopped. Use **Start instance** when you need it again. It keeps its EBS data and systemd starts CloudNotes and Nginx at boot. Check the new public IPv4 and DNS before reconnecting. The SSH host key should stay the same for the same system disk and unchanged SSH configuration. [AWS stop and start](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/Stop_Start.html)
+
+Stopped instances stop accruing compute usage. EBS volumes, snapshots, retained Elastic IP addresses, and S3 storage can still incur usage. Public IPv4 and T3 surplus CPU credits can also affect running costs. Check the bill for your account's actual usage. [AWS instance lifecycle and billing](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-lifecycle.html)
+
+Before expiration, keep a copy of the source package and a verified [database and PDF backup](aws-deployment.md#back-up-and-restore) outside AWS. Test restoration before losing account access. For placements, run the [local setup](local-setup.md) without AWS. If you later have an authorized replacement host, transfer the package, deploy it, and restore the backup there. Export any S3-backed PDFs before account access ends. The local demo and its own SQLite data remain independent.

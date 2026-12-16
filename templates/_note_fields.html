@@ -1,0 +1,5 @@
+{% from '_fields.html' import text, semester %}
+{{ text('title','Title',request.form.get('title', note.title if note else ''),140) }}
+<div class="pair">{{ text('subject','Subject',request.form.get('subject', note.subject if note else ''),100) }}{{ text('branch','Branch',request.form.get('branch', note.branch if note else current_user.branch),80) }}</div>
+{{ semester(request.form.get('semester',note.semester if note else current_user.semester)) }}
+<label>Description<textarea name="description" rows="4" maxlength="2000" required>{{ request.form.get('description',note.description if note else '') }}</textarea></label>

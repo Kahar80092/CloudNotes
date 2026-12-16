@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% from '_notes.html' import cards with context %}
+{% block title %}Dashboard · CloudNotes{% endblock %}
+{% block content %}
+<header class="page-head split"><div><h1>Welcome, {{ current_user.full_name }}</h1><p>Your study library at a glance.</p></div><a class="button" href="{{ url_for('notes.upload') }}">Upload notes</a></header>
+<div class="stats">{% for label, value in stats.items() %}<article class="panel stat"><span>{{ label }}</span><strong>{{ value }}</strong></article>{% endfor %}</div>
+<header class="split section-head"><h2>Recently uploaded</h2><a href="{{ url_for('notes.browse') }}">Browse all notes</a></header>
+{% if notes %}{{ cards(notes) }}{% else %}<div class="panel empty"><h3>The library is empty</h3><p>Share the first PDF with your classmates.</p><a class="button" href="{{ url_for('notes.upload') }}">Upload a PDF</a></div>{% endif %}
+{% endblock %}

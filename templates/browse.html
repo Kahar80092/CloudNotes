@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% from '_notes.html' import cards with context %}
+{% block title %}Browse notes · CloudNotes{% endblock %}
+{% block content %}
+<header class="page-head"><h1>Browse notes</h1><p>Find study materials for your courses.</p></header>
+<form class="panel filters" method="get">
+  <label>Search<input type="search" name="q" value="{{ filters.q }}" placeholder="Title or subject"></label>
+  {% for field in ('subject','branch') %}
+  <label>{{ field|capitalize }}<select name="{{ field }}"><option value="">All {{ field }}s</option>
+  {% for value in choices[field] %}<option {% if filters[field] == value %}selected{% endif %}>{{ value }}</option>{% endfor %}
+  </select></label>
+  {% endfor %}
+  <label>Semester<select name="semester"><option value="">All semesters</option>
+  {% for n in range(1,9) %}<option value="{{ n }}" {% if filters.semester == n|string %}selected{% endif %}>Semester {{ n }}</option>{% endfor %}
+  </select></label>
+  <button class="button" type="submit">Search</button>
+</form>
+{% if notes %}
+  <p class="results">{{ page.total }} {{ 'note' if page.total == 1 else 'notes' }}</p>{{ cards(notes) }}
+  {% if page.pages > 1 %}<nav class="pagination" aria-label="Note pages">
+    {% if page.has_prev %}<a class="button secondary" href="{{ url_for('notes.browse', page=page.prev_num, **filters) }}">Previous</a>{% endif %}
+    <span>Page {{ page.page }} of {{ page.pages }}</span>
+    {% if page.has_next %}<a class="button secondary" href="{{ url_for('notes.browse', page=page.next_num, **filters) }}">Next</a>{% endif %}
+  </nav>{% endif %}
+{% else %}<div class="panel empty"><h2>No notes found</h2><p>Try a different search or clear your filters.</p><a href="{{ url_for('notes.browse') }}">Clear filters</a></div>{% endif %}
+{% endblock %}

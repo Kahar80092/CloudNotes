@@ -1,0 +1,8 @@
+{% macro text(name, label, value='', limit=100, type='text', autocomplete='off') %}
+<label>{{ label }}<input name="{{ name }}" type="{{ type }}" value="{{ value }}" maxlength="{{ limit }}" autocomplete="{{ autocomplete }}" required></label>
+{% endmacro %}
+{% macro semester(value) %}
+<label>Semester<select name="semester" required><option value="">Select semester</option>
+{% for n in range(1, 9) %}<option value="{{ n }}" {% if value|string == n|string %}selected{% endif %}>Semester {{ n }}</option>{% endfor %}
+</select></label>
+{% endmacro %}

@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block title %}Profile · CloudNotes{% endblock %}
+{% block content %}
+<header class="page-head"><h1>Your profile</h1></header>
+<section class="panel form-panel">
+  <span class="tile-icon" aria-hidden="true">{{ current_user.full_name[0]|upper }}</span><h2>{{ current_user.full_name }}</h2>
+  <dl class="profile"><dt>Email</dt><dd>{{ current_user.email }}</dd><dt>Branch</dt><dd>{{ current_user.branch }}</dd><dt>Semester</dt><dd>{{ current_user.semester }}</dd><dt>Joined</dt><dd>{{ current_user.created_at.strftime('%d %B %Y') }}</dd></dl>
+</section>
+{% endblock %}

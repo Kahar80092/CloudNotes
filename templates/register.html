@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% from '_fields.html' import text, semester %}
+{% block title %}Register · CloudNotes{% endblock %}
+{% block content %}
+<section class="panel form-panel narrow">
+  <h1>Create an account</h1><p>Join your campus study library.</p>
+  <form method="post" class="stack">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    {{ text('full_name','Full name',request.form.get('full_name',''),100,'text','name') }}
+    {{ text('email','Email',request.form.get('email',''),254,'email','email') }}
+    <div class="pair">{{ text('branch','Branch',request.form.get('branch',''),80) }}{{ semester(request.form.get('semester','')) }}</div>
+    <label>Password<input type="password" name="password" minlength="8" maxlength="128" autocomplete="new-password" required aria-describedby="password-hint"><small id="password-hint">Use 8–128 characters.</small></label>
+    <button class="button" type="submit">Create account</button>
+  </form>
+  <p>Already registered? <a href="{{ url_for('auth.login') }}">Sign in</a></p>
+</section>
+{% endblock %}

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>{% block title %}CloudNotes{% endblock %}</title>
+  <script>try { document.documentElement.dataset.theme = localStorage.getItem('cloudnotes-theme') || ''; } catch {}</script>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script defer src="{{ url_for('static', filename='js/script.js') }}"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar">
+    <div class="shell nav">
+      <a class="brand" href="{{ url_for('main.home') }}"><span class="brand-icon" aria-hidden="true">☁</span> CloudNotes</a>
+      <button class="menu-button muted-button" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" aria-label="Main navigation">
+        {% if current_user.is_authenticated %}
+          {% set links = [('main.dashboard','Dashboard'), ('notes.browse','Browse'), ('notes.upload','Upload'), ('notes.my_uploads','My uploads'), ('main.profile','Profile')] %}
+        {% else %}
+          {% set links = [('main.home','Home'), ('main.about','About'), ('auth.login','Sign in'), ('auth.register','Join CloudNotes')] %}
+        {% endif %}
+        {% for endpoint, label in links %}
+          <a href="{{ url_for(endpoint) }}" {% if request.endpoint == endpoint %}aria-current="page"{% endif %}>{{ label }}</a>
+        {% endfor %}
+        {% if current_user.is_authenticated %}
+          <form action="{{ url_for('auth.logout') }}" method="post">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button class="muted-button" type="submit">Sign out</button>
+          </form>
+        {% endif %}
+      </nav>
+      <button class="muted-button theme-button" type="button" aria-pressed="false">Dark mode</button>
+    </div>
+  </header>
+  <main id="main" class="shell">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      <div class="toasts" aria-live="polite">
+        {% for category, message in messages %}
+          <div class="toast {{ category }}" role="{{ 'alert' if category == 'error' else 'status' }}">
+            <span>{{ message }}</span><button type="button" class="dismiss" aria-label="Dismiss notification">×</button>
+          </div>
+        {% endfor %}
+      </div>
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="shell footer"><span>CloudNotes · Student notes sharing</span><a href="{{ url_for('main.about') }}">About</a></footer>
+</body>
+</html>

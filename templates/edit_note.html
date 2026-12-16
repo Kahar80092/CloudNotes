@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block title %}Edit note · CloudNotes{% endblock %}
+{% block content %}
+<header class="page-head"><h1>Edit note</h1><p>{{ note.original_filename }}</p></header>
+<form class="panel form-panel stack" method="post">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  {% include '_note_fields.html' %}
+  <div class="actions"><button class="button" type="submit">Save changes</button><a href="{{ url_for('notes.my_uploads') }}">Cancel</a></div>
+</form>
+{% endblock %}

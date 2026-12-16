@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% from '_fields.html' import text %}
+{% block title %}Sign in · CloudNotes{% endblock %}
+{% block content %}
+<section class="panel form-panel narrow">
+  <h1>Welcome back</h1><p>Sign in to your campus study library.</p>
+  <form method="post" class="stack">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    {{ text('email','Email',request.form.get('email',''),254,'email','email') }}
+    {{ text('password','Password','',128,'password','current-password') }}
+    <button class="button" type="submit">Sign in</button>
+  </form>
+  <p>New to CloudNotes? <a href="{{ url_for('auth.register') }}">Create an account</a></p>
+</section>
+{% endblock %}
